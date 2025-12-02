@@ -1,6 +1,6 @@
 # AI Exam Generator
 
-## [https://ai.aasoft-com.serv00.net](Project Link)
+## [Project Link](https://ai.aasoft-com.serv00.net)
 
 A powerful, modern Flask application that uses AI to generate multiple-choice exams from uploaded PDFs or text input. Features a stunning "Vercel-like" dark UI with Matrix-style animations, 3D effects, and sound interactions.
 
