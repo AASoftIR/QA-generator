@@ -22,7 +22,7 @@ A powerful, modern Flask application that uses AI to generate multiple-choice ex
 1.  **Clone the repository**
 
     ```bash
-    git clone <your-repo-url>
+    git clone https://github.com/AASoftIR/QA-generator
     cd QA
     ```
 
@@ -44,7 +44,6 @@ A powerful, modern Flask application that uses AI to generate multiple-choice ex
 
 4.  **Configure Environment Variables**
 
-    - Rename `.env.example` to `.env`.
     - Add your GitHub Token (for AI models).
     - Add your SMTP details (for email notifications).
 
