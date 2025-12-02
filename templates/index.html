@@ -1,0 +1,97 @@
+{% extends "layout.html" %} {% block content %}
+<div class="hero-section">
+	<h1 class="animate-up">
+		Generate Exams with <span class="gradient-text">AI Power</span>
+	</h1>
+	<p class="subtitle animate-up delay-1">
+		Upload a PDF or paste text. We'll create the questions.
+	</p>
+
+	<div class="card glass-panel animate-up delay-2">
+		<form id="generate-form">
+			<div class="tabs">
+				<button type="button" class="tab-btn active" data-tab="text">
+					Text
+				</button>
+				<button type="button" class="tab-btn" data-tab="pdf">PDF Upload</button>
+			</div>
+
+			<div class="tab-content active" id="text-tab">
+				<textarea
+					name="text_input"
+					placeholder="Paste your study material here..."
+					rows="6"
+				></textarea>
+			</div>
+
+			<div class="tab-content" id="pdf-tab">
+				<div class="file-drop-area">
+					<span class="fake-btn">Choose PDF</span>
+					<span class="file-msg">or drag and drop file here</span>
+					<input class="file-input" type="file" name="pdf_file" accept=".pdf" />
+				</div>
+			</div>
+
+			<div class="controls">
+				<label>Number of Questions: <span id="q-val">5</span></label>
+				<input
+					type="range"
+					name="num_questions"
+					min="1"
+					max="20"
+					value="5"
+					oninput="document.getElementById('q-val').innerText = this.value"
+				/>
+			</div>
+
+			<button type="submit" class="cta-btn">
+				<span class="btn-text">Generate Exam</span>
+				<div class="loader"></div>
+			</button>
+		</form>
+	</div>
+</div>
+
+<!-- Email Modal -->
+<div id="email-modal" class="modal">
+	<div class="modal-content glass-panel">
+		<h2>One Last Step!</h2>
+		<p>Where should we send the exam link?</p>
+		<p style="font-size: 0.9em; color: #888; margin-bottom: 1.5rem">
+			(We'll also open it here when ready)
+		</p>
+
+		<form id="email-form">
+			<input
+				type="email"
+				id="user-email"
+				placeholder="Enter your email"
+				required
+				style="
+					width: 100%;
+					padding: 1rem;
+					margin-bottom: 1rem;
+					background: rgba(0, 0, 0, 0.3);
+					border: 1px solid var(--glass-border);
+					color: white;
+					border-radius: 8px;
+				"
+			/>
+
+			<div style="display: flex; gap: 1rem">
+				<button
+					type="button"
+					class="secondary-btn"
+					id="skip-email"
+					style="flex: 1"
+				>
+					Skip
+				</button>
+				<button type="submit" class="cta-btn" style="margin-top: 0; flex: 2">
+					Start Generating
+				</button>
+			</div>
+		</form>
+	</div>
+</div>
+{% endblock %}

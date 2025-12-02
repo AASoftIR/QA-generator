@@ -1,0 +1,369 @@
+:root {
+	--bg-color: #000000;
+	--text-color: #ffffff;
+	--accent-color: #0070f3; /* Vercel Blue */
+	--accent-glow: rgba(0, 112, 243, 0.5);
+	--glass-bg: rgba(255, 255, 255, 0.05);
+	--glass-border: rgba(255, 255, 255, 0.1);
+	--success: #00e676;
+	--error: #ff1744;
+}
+
+body {
+	margin: 0;
+	font-family: "Inter", sans-serif;
+	background-color: var(--bg-color);
+	color: var(--text-color);
+	overflow-x: hidden;
+	min-height: 100vh;
+}
+
+#matrix-bg {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	z-index: -1;
+	opacity: 0.3;
+}
+
+.app-container {
+	max-width: 800px;
+	margin: 0 auto;
+	padding: 2rem;
+	position: relative;
+	z-index: 1;
+}
+
+header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding-bottom: 2rem;
+}
+
+.logo {
+	font-weight: 800;
+	font-size: 1.5rem;
+	letter-spacing: -1px;
+}
+
+.highlight {
+	color: var(--accent-color);
+}
+
+/* Glassmorphism Cards */
+.glass-panel {
+	background: var(--glass-bg);
+	backdrop-filter: blur(10px);
+	border: 1px solid var(--glass-border);
+	border-radius: 12px;
+	padding: 2rem;
+	box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+	transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-panel:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 0 20px var(--accent-glow);
+	border-color: var(--accent-color);
+}
+
+/* Typography & Animations */
+.hero-section {
+	text-align: center;
+	margin-top: 4rem;
+}
+
+h1 {
+	font-size: 3.5rem;
+	margin-bottom: 0.5rem;
+	line-height: 1.1;
+}
+
+.gradient-text {
+	background: linear-gradient(90deg, #fff, var(--accent-color));
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+	color: #888;
+	font-size: 1.2rem;
+	margin-bottom: 3rem;
+}
+
+.animate-up {
+	opacity: 0;
+	transform: translateY(20px);
+	animation: fadeInUp 0.6s forwards;
+}
+
+.delay-1 {
+	animation-delay: 0.1s;
+}
+.delay-2 {
+	animation-delay: 0.2s;
+}
+.delay-3 {
+	animation-delay: 0.3s;
+}
+
+@keyframes fadeInUp {
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+/* Form Elements */
+.tabs {
+	display: flex;
+	gap: 1rem;
+	margin-bottom: 1rem;
+}
+
+.tab-btn {
+	background: transparent;
+	border: none;
+	color: #666;
+	cursor: pointer;
+	padding: 0.5rem 1rem;
+	font-weight: 600;
+	transition: color 0.3s;
+}
+
+.tab-btn.active {
+	color: #fff;
+	border-bottom: 2px solid var(--accent-color);
+}
+
+.tab-content {
+	display: none;
+}
+
+.tab-content.active {
+	display: block;
+}
+
+textarea {
+	width: 100%;
+	background: rgba(0, 0, 0, 0.3);
+	border: 1px solid var(--glass-border);
+	color: #fff;
+	padding: 1rem;
+	border-radius: 8px;
+	resize: vertical;
+	font-family: inherit;
+}
+
+.file-drop-area {
+	border: 2px dashed var(--glass-border);
+	padding: 2rem;
+	text-align: center;
+	border-radius: 8px;
+	position: relative;
+	cursor: pointer;
+	transition: border-color 0.3s;
+}
+
+.file-drop-area:hover {
+	border-color: var(--accent-color);
+}
+
+.file-input {
+	position: absolute;
+	left: 0;
+	top: 0;
+	height: 100%;
+	width: 100%;
+	opacity: 0;
+	cursor: pointer;
+}
+
+.cta-btn {
+	background: var(--text-color);
+	color: var(--bg-color);
+	border: none;
+	padding: 1rem 2rem;
+	border-radius: 6px;
+	font-weight: 600;
+	cursor: pointer;
+	width: 100%;
+	margin-top: 1.5rem;
+	transition: transform 0.2s, box-shadow 0.2s;
+	position: relative;
+	overflow: hidden;
+}
+
+.cta-btn:hover {
+	transform: scale(1.02);
+	box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+.secondary-btn {
+	background: transparent;
+	border: 1px solid var(--glass-border);
+	color: #fff;
+	padding: 0.8rem 1.5rem;
+	border-radius: 6px;
+	cursor: pointer;
+	margin-top: 1rem;
+}
+
+/* Exam Styles */
+.question-card {
+	margin-bottom: 1.5rem;
+	text-align: left;
+}
+
+.q-header {
+	display: flex;
+	gap: 1rem;
+	margin-bottom: 1rem;
+}
+
+.q-num {
+	color: var(--accent-color);
+	font-weight: 800;
+}
+
+.options-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 1rem;
+}
+
+.option-label {
+	cursor: pointer;
+}
+
+.option-label input {
+	display: none;
+}
+
+.option-box {
+	display: flex;
+	align-items: center;
+	padding: 1rem;
+	background: rgba(255, 255, 255, 0.03);
+	border: 1px solid var(--glass-border);
+	border-radius: 8px;
+	transition: all 0.2s;
+}
+
+.option-label input:checked + .option-box {
+	background: var(--accent-glow);
+	border-color: var(--accent-color);
+}
+
+.opt-letter {
+	font-weight: bold;
+	margin-right: 1rem;
+	opacity: 0.5;
+}
+
+/* Modal */
+.modal {
+	display: none;
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: rgba(0, 0, 0, 0.8);
+	z-index: 100;
+	justify-content: center;
+	align-items: center;
+	perspective: 1000px; /* For 3D effect */
+}
+
+.modal-content {
+	width: 90%;
+	max-width: 500px;
+	max-height: 80vh; /* Prevent overflow */
+	overflow-y: auto; /* Enable scrolling */
+	text-align: center;
+
+	/* 3D Animation */
+	transform-style: preserve-3d;
+	animation: modalPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+	background: rgba(20, 20, 20, 0.95); /* Darker background for contrast */
+	border: 1px solid var(--accent-color);
+	box-shadow: 0 20px 50px rgba(0, 112, 243, 0.3);
+}
+
+/* Custom Scrollbar for Modal */
+.modal-content::-webkit-scrollbar {
+	width: 8px;
+}
+
+.modal-content::-webkit-scrollbar-track {
+	background: rgba(255, 255, 255, 0.05);
+}
+
+.modal-content::-webkit-scrollbar-thumb {
+	background: var(--accent-color);
+	border-radius: 4px;
+}
+
+@keyframes modalPop {
+	0% {
+		opacity: 0;
+		transform: scale(0.8) rotateX(-20deg) translateY(50px);
+	}
+	100% {
+		opacity: 1;
+		transform: scale(1) rotateX(0) translateY(0);
+	}
+}
+
+.score-circle {
+	font-size: 3rem;
+	font-weight: 800;
+	margin: 2rem 0;
+	color: var(--accent-color);
+	text-shadow: 0 0 20px var(--accent-glow);
+	animation: pulseGlow 2s infinite;
+}
+
+@keyframes pulseGlow {
+	0% {
+		text-shadow: 0 0 20px var(--accent-glow);
+	}
+	50% {
+		text-shadow: 0 0 40px var(--accent-color);
+	}
+	100% {
+		text-shadow: 0 0 20px var(--accent-glow);
+	}
+}
+
+/* Loader */
+.loader {
+	display: none;
+	width: 20px;
+	height: 20px;
+	border: 2px solid #000;
+	border-bottom-color: transparent;
+	border-radius: 50%;
+	animation: rotation 1s linear infinite;
+	margin: 0 auto;
+}
+
+@keyframes rotation {
+	0% {
+		transform: rotate(0deg);
+	}
+	100% {
+		transform: rotate(360deg);
+	}
+}
+
+.loading .btn-text {
+	display: none;
+}
+.loading .loader {
+	display: block;
+}

@@ -1,0 +1,47 @@
+{% extends "layout.html" %} {% block content %}
+<div class="hero-section">
+	<div class="loader-large"></div>
+	<h2 class="animate-up">Generating Your Exam...</h2>
+	<p class="subtitle animate-up delay-1">
+		This usually takes about 10-20 seconds.
+	</p>
+	{% if exam.user_email %}
+	<p class="subtitle animate-up delay-2" style="color: var(--accent-color)">
+		We'll send an email to <strong>{{ exam.user_email }}</strong> when it's
+		ready. <br />You can close this page if you want.
+	</p>
+	{% endif %}
+</div>
+
+<script>
+	const examId = "{{ exam.id }}";
+	const checkStatus = async () => {
+		try {
+			const res = await fetch(`/exam/${examId}/status`);
+			const data = await res.json();
+			if (data.status === "ready") {
+				window.location.reload();
+			} else if (data.status === "failed") {
+				alert("Generation failed. Please try again.");
+				window.location.href = "/";
+			}
+		} catch (e) {
+			console.error(e);
+		}
+	};
+
+	setInterval(checkStatus, 3000);
+</script>
+
+<style>
+	.loader-large {
+		width: 60px;
+		height: 60px;
+		border: 4px solid rgba(255, 255, 255, 0.1);
+		border-left-color: var(--accent-color);
+		border-radius: 50%;
+		animation: rotation 1s linear infinite;
+		margin: 0 auto 2rem;
+	}
+</style>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends "layout.html" %} {% block content %}
+<div class="exam-container">
+	<div class="exam-header animate-up">
+		<h2>Exam Session</h2>
+		<div class="timer">Time: <span id="timer">00:00</span></div>
+	</div>
+
+	<form id="exam-form" data-id="{{ exam.id }}">
+		{% for q in questions %} {% set q_index = loop.index0 %}
+		<div class="question-card glass-panel animate-up delay-{{ loop.index }}">
+			<div class="q-header">
+				<span class="q-num">Q{{ loop.index }}</span>
+				<p class="q-text">{{ q.question }}</p>
+			</div>
+			<div class="options-grid">
+				{% for opt in q.options %}
+				<label class="option-label">
+					<input type="radio" name="{{ q_index }}" value="{{ loop.index0 }}" />
+					<span class="option-box">
+						<span class="opt-letter">{{ ['A','B','C','D'][loop.index0] }}</span>
+						<span class="opt-text">{{ opt }}</span>
+					</span>
+				</label>
+				{% endfor %}
+			</div>
+		</div>
+		{% endfor %}
+
+		<div class="action-bar animate-up">
+			<button type="submit" class="cta-btn">Submit Exam</button>
+		</div>
+	</form>
+
+	<div
+		class="share-section animate-up delay-3"
+		style="text-align: center; margin-top: 2rem"
+	>
+		<button onclick="shareExam()" class="secondary-btn">
+			🔗 Share Exam Link
+		</button>
+	</div>
+</div>
+
+<!-- Results Modal -->
+<div id="result-modal" class="modal">
+	<div class="modal-content glass-panel">
+		<h2>Exam Results</h2>
+		<div class="score-circle">
+			<span id="score-display">0/0</span>
+		</div>
+		<div id="detailed-results"></div>
+		<button onclick="window.location.href='/'" class="secondary-btn">
+			Create New Exam
+		</button>
+	</div>
+</div>
+
+<script>
+	function shareExam() {
+		navigator.clipboard.writeText(window.location.href).then(() => {
+			alert("Link copied to clipboard!");
+		});
+	}
+</script>
+{% endblock %}
