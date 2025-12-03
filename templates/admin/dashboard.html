@@ -1,0 +1,98 @@
+{% extends "layout.html" %} {% block content %}
+<div class="app-container" style="max-width: 1000px">
+	<div class="exam-header animate-up">
+		<h2>Admin Dashboard</h2>
+		<a href="{{ url_for('admin_logout') }}" class="secondary-btn">Logout</a>
+	</div>
+
+	<div class="glass-panel animate-up delay-1" style="margin-bottom: 2rem">
+		<h3>Create New Admin</h3>
+		<form
+			action="{{ url_for('create_admin') }}"
+			method="POST"
+			style="display: flex; gap: 1rem; margin-top: 1rem"
+		>
+			<input
+				type="text"
+				name="username"
+				placeholder="New Username"
+				required
+				style="
+					flex: 1;
+					padding: 0.5rem;
+					background: rgba(0, 0, 0, 0.3);
+					border: 1px solid var(--glass-border);
+					color: white;
+					border-radius: 4px;
+				"
+			/>
+			<input
+				type="password"
+				name="password"
+				placeholder="New Password"
+				required
+				style="
+					flex: 1;
+					padding: 0.5rem;
+					background: rgba(0, 0, 0, 0.3);
+					border: 1px solid var(--glass-border);
+					color: white;
+					border-radius: 4px;
+				"
+			/>
+			<button type="submit" class="cta-btn" style="margin: 0; width: auto">
+				Add
+			</button>
+		</form>
+	</div>
+
+	<div class="glass-panel animate-up delay-2">
+		<h3>Recent Exams</h3>
+		<div style="overflow-x: auto">
+			<table style="width: 100%; border-collapse: collapse; margin-top: 1rem">
+				<thead>
+					<tr
+						style="
+							border-bottom: 1px solid var(--glass-border);
+							text-align: left;
+						"
+					>
+						<th style="padding: 1rem">ID</th>
+						<th style="padding: 1rem">Date</th>
+						<th style="padding: 1rem">Status</th>
+						<th style="padding: 1rem">Email</th>
+						<th style="padding: 1rem">Lang</th>
+						<th style="padding: 1rem">Action</th>
+					</tr>
+				</thead>
+				<tbody>
+					{% for exam in exams %}
+					<tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.05)">
+						<td style="padding: 1rem">{{ exam.id }}</td>
+						<td style="padding: 1rem">
+							{{ exam.created_at.strftime('%Y-%m-%d %H:%M') }}
+						</td>
+						<td style="padding: 1rem">
+							<span
+								style="color: {% if exam.status == 'ready' %}var(--success){% elif exam.status == 'failed' %}var(--error){% else %}var(--accent-color){% endif %}"
+							>
+								{{ exam.status }}
+							</span>
+						</td>
+						<td style="padding: 1rem">{{ exam.user_email or '-' }}</td>
+						<td style="padding: 1rem">{{ exam.language }}</td>
+						<td style="padding: 1rem">
+							<a
+								href="{{ url_for('delete_exam', exam_id=exam.id) }}"
+								style="color: var(--error); text-decoration: none"
+								>Delete</a
+							>
+						</td>
+					</tr>
+					{% endfor %}
+				</tbody>
+			</table>
+		</div>
+	</div>
+</div>
+{% endblock %}

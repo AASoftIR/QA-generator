@@ -1,9 +1,116 @@
 {% extends "layout.html" %} {% block content %}
-<div class="exam-container">
-	<div class="exam-header animate-up">
-		<h2>Exam Session</h2>
-		<div class="timer">Time: <span id="timer">00:00</span></div>
+<div id="galaxy-bg"></div>
+<div
+	class="exam-container {% if exam.language == 'persian' %}rtl-content{% endif %}"
+>
+	<div class="exam-toolbar glass-panel animate-up">
+		<div class="toolbar-left">
+			<h2>{{ exam.name if exam.name else 'Exam Session' }}</h2>
+			<span class="badge info">{{ exam.difficulty }}</span>
+		</div>
+		<div class="toolbar-right">
+			<div class="timer">Time: <span id="timer">00:00</span></div>
+			<a
+				href="{{ url_for('export_pdf', exam_id=exam.id) }}"
+				class="icon-btn"
+				title="Download PDF"
+				>🖨️ PDF</a
+			>
+			<a
+				href="{{ url_for('export_md', exam_id=exam.id) }}"
+				class="icon-btn"
+				title="Export Markdown"
+				>⬇️ MD</a
+			>
+			<button onclick="shareExam()" class="icon-btn" title="Share Link">
+				🔗 Share
+			</button>
+			<button onclick="toggleQR()" class="icon-btn" title="Show QR">
+				📱 QR
+			</button>
+			<button
+				onclick="toggleFullScreen()"
+				class="icon-btn"
+				title="Toggle Fullscreen"
+			>
+				⛶
+			</button>
+		</div>
 	</div>
+
+	<!-- QR Modal -->
+	<div id="qr-modal" class="modal">
+		<div
+			class="modal-content glass-panel"
+			style="text-align: center; max-width: 400px"
+		>
+			<button class="close-modal" onclick="toggleQR()">&times;</button>
+			<h3 style="margin-top: 0">Scan to Share</h3>
+			<div
+				id="qrcode-display"
+				style="
+					background: white;
+					padding: 20px;
+					border-radius: 8px;
+					display: inline-block;
+					margin: 20px 0;
+				"
+			></div>
+			<p style="color: #888; font-size: 0.9rem">
+				Scan this code to open the exam on mobile
+			</p>
+		</div>
+	</div>
+
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+	<script>
+		function toggleQR() {
+			const modal = document.getElementById("qr-modal");
+			const display = document.getElementById("qrcode-display");
+
+			if (modal.style.display === "none" || modal.style.display === "") {
+				modal.style.display = "flex";
+				if (display.innerHTML === "") {
+					new QRCode(display, {
+						text: window.location.href,
+						width: 200,
+						height: 200,
+					});
+				}
+			} else {
+				modal.style.display = "none";
+			}
+		}
+
+		function shareExam() {
+			navigator.clipboard.writeText(window.location.href).then(() => {
+				const btn = document.querySelector('button[onclick="shareExam()"]');
+				const originalText = btn.innerHTML;
+				btn.innerHTML = "✅ Copied!";
+				setTimeout(() => {
+					btn.innerHTML = originalText;
+				}, 2000);
+			});
+		}
+
+		function toggleFullScreen() {
+			if (!document.fullscreenElement) {
+				document.documentElement.requestFullscreen();
+			} else {
+				if (document.exitFullscreen) {
+					document.exitFullscreen();
+				}
+			}
+		}
+
+		// Close modal when clicking outside
+		window.onclick = function (event) {
+			const modal = document.getElementById("qr-modal");
+			if (event.target == modal) {
+				modal.style.display = "none";
+			}
+		};
+	</script>
 
 	<form id="exam-form" data-id="{{ exam.id }}">
 		{% for q in questions %} {% set q_index = loop.index0 %}
@@ -30,20 +137,17 @@
 			<button type="submit" class="cta-btn">Submit Exam</button>
 		</div>
 	</form>
-
-	<div
-		class="share-section animate-up delay-3"
-		style="text-align: center; margin-top: 2rem"
-	>
-		<button onclick="shareExam()" class="secondary-btn">
-			🔗 Share Exam Link
-		</button>
-	</div>
 </div>
 
 <!-- Results Modal -->
 <div id="result-modal" class="modal">
 	<div class="modal-content glass-panel">
+		<button
+			class="close-modal"
+			onclick="document.getElementById('result-modal').style.display='none'"
+		>
+			&times;
+		</button>
 		<h2>Exam Results</h2>
 		<div class="score-circle">
 			<span id="score-display">0/0</span>
@@ -61,5 +165,106 @@
 			alert("Link copied to clipboard!");
 		});
 	}
+
+	// Galaxy Effect
+	window.addEventListener("load", () => {
+		const container = document.getElementById("galaxy-bg");
+		if (!container) return;
+
+		const scene = new THREE.Scene();
+		const camera = new THREE.PerspectiveCamera(
+			75,
+			window.innerWidth / window.innerHeight,
+			0.1,
+			1000
+		);
+		const renderer = new THREE.WebGLRenderer({ alpha: true });
+		renderer.setSize(window.innerWidth, window.innerHeight);
+		container.appendChild(renderer.domElement);
+
+		// Stars
+		const starsGeometry = new THREE.BufferGeometry();
+		const starsCount = 5000;
+		const posArray = new Float32Array(starsCount * 3);
+
+		for (let i = 0; i < starsCount * 3; i++) {
+			posArray[i] = (Math.random() - 0.5) * 100;
+		}
+
+		starsGeometry.setAttribute(
+			"position",
+			new THREE.BufferAttribute(posArray, 3)
+		);
+		const starsMaterial = new THREE.PointsMaterial({
+			size: 0.05,
+			color: 0xffffff,
+			transparent: true,
+			opacity: 0.8,
+		});
+
+		const starMesh = new THREE.Points(starsGeometry, starsMaterial);
+		scene.add(starMesh);
+
+		// Suns (Glowing Orbs)
+		const createSun = (color, x, y, z) => {
+			const geometry = new THREE.SphereGeometry(0.5, 32, 32);
+			const material = new THREE.MeshBasicMaterial({ color: color });
+			const sphere = new THREE.Mesh(geometry, material);
+			sphere.position.set(x, y, z);
+
+			// Glow
+			const glowGeo = new THREE.SphereGeometry(0.7, 32, 32);
+			const glowMat = new THREE.MeshBasicMaterial({
+				color: color,
+				transparent: true,
+				opacity: 0.3,
+				side: THREE.BackSide,
+			});
+			const glow = new THREE.Mesh(glowGeo, glowMat);
+			sphere.add(glow);
+
+			scene.add(sphere);
+			return sphere;
+		};
+
+		const sun1 = createSun(0xffaa00, 5, 2, -10);
+		const sun2 = createSun(0x00aaff, -5, -2, -15);
+
+		camera.position.z = 5;
+
+		// Interaction
+		let mouseX = 0;
+		let mouseY = 0;
+
+		document.addEventListener("mousemove", (e) => {
+			mouseX = e.clientX * 0.001;
+			mouseY = e.clientY * 0.001;
+		});
+
+		document.addEventListener("touchmove", (e) => {
+			mouseX = e.touches[0].clientX * 0.001;
+			mouseY = e.touches[0].clientY * 0.001;
+		});
+
+		const animate = () => {
+			requestAnimationFrame(animate);
+			starMesh.rotation.y += 0.0005;
+			starMesh.rotation.x += 0.0002;
+
+			// Interactive rotation
+			starMesh.rotation.y += mouseX * 0.01;
+			starMesh.rotation.x += mouseY * 0.01;
+
+			renderer.render(scene, camera);
+		};
+
+		animate();
+
+		window.addEventListener("resize", () => {
+			camera.aspect = window.innerWidth / window.innerHeight;
+			camera.updateProjectionMatrix();
+			renderer.setSize(window.innerWidth, window.innerHeight);
+		});
+	});
 </script>
 {% endblock %}

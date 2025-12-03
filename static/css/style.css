@@ -24,8 +24,18 @@ body {
 	left: 0;
 	width: 100%;
 	height: 100%;
-	z-index: -1;
+	z-index: -2;
 	opacity: 0.3;
+}
+
+#three-bg {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	z-index: -1;
+	pointer-events: none;
 }
 
 .app-container {
@@ -34,6 +44,18 @@ body {
 	padding: 2rem;
 	position: relative;
 	z-index: 1;
+}
+
+.admin-link {
+	color: #666;
+	text-decoration: none;
+	font-size: 0.8rem;
+	margin-left: 1rem;
+	transition: color 0.3s;
+}
+
+.admin-link:hover {
+	color: var(--accent-color);
 }
 
 header {
@@ -294,9 +316,243 @@ textarea {
 	box-shadow: 0 20px 50px rgba(0, 112, 243, 0.3);
 }
 
-/* Custom Scrollbar for Modal */
-.modal-content::-webkit-scrollbar {
-	width: 8px;
+/* Admin Styles */
+.admin-container {
+	display: grid;
+	grid-template-columns: 250px 1fr;
+	gap: 2rem;
+	margin-top: 2rem;
+}
+
+.admin-sidebar {
+	height: fit-content;
+}
+
+.admin-menu {
+	list-style: none;
+	padding: 0;
+	margin: 1rem 0 0 0;
+}
+
+.admin-menu li {
+	margin-bottom: 0.5rem;
+}
+
+.admin-menu a {
+	display: block;
+	padding: 0.8rem 1rem;
+	color: #ccc;
+	text-decoration: none;
+	border-radius: 6px;
+	transition: all 0.2s;
+}
+
+.admin-menu a:hover,
+.admin-menu a.active {
+	background: rgba(255, 255, 255, 0.1);
+	color: #fff;
+	border-left: 3px solid var(--accent-color);
+}
+
+.logout-btn {
+	color: var(--error) !important;
+	margin-top: 2rem;
+}
+
+.admin-table {
+	width: 100%;
+	border-collapse: collapse;
+	margin-top: 1rem;
+}
+
+.admin-table th,
+.admin-table td {
+	padding: 1rem;
+	text-align: left;
+	border-bottom: 1px solid var(--glass-border);
+}
+
+.admin-table th {
+	color: #888;
+	font-weight: 600;
+}
+
+.status-badge {
+	padding: 0.2rem 0.6rem;
+	border-radius: 12px;
+	font-size: 0.8rem;
+	text-transform: uppercase;
+}
+
+.status-badge.ready {
+	background: rgba(0, 230, 118, 0.2);
+	color: var(--success);
+}
+.status-badge.pending {
+	background: rgba(255, 193, 7, 0.2);
+	color: #ffc107;
+}
+.status-badge.failed {
+	background: rgba(255, 23, 68, 0.2);
+	color: var(--error);
+}
+
+.stats-summary {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+	gap: 1rem;
+	margin-bottom: 2rem;
+}
+
+.stat-card h4 {
+	margin: 0;
+	color: #888;
+}
+.stat-value {
+	font-size: 2rem;
+	font-weight: bold;
+	color: var(--accent-color);
+}
+
+.inline-form {
+	display: flex;
+	gap: 1rem;
+	margin-bottom: 2rem;
+}
+
+.input-field {
+	background: rgba(255, 255, 255, 0.05);
+	border: 1px solid var(--glass-border);
+	color: #fff;
+	padding: 0.5rem 1rem;
+	border-radius: 6px;
+}
+
+/* Close Button for Modal */
+.close-modal {
+	position: absolute;
+	top: 1rem;
+	right: 1rem;
+	background: none;
+	border: none;
+	color: #fff;
+	font-size: 1.5rem;
+	cursor: pointer;
+	opacity: 0.7;
+	transition: opacity 0.2s;
+}
+
+.close-modal:hover {
+	opacity: 1;
+}
+
+/* Galaxy BG */
+#galaxy-bg {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	z-index: -1;
+}
+
+/* --- New Features Styles --- */
+
+/* Toolbar */
+.exam-toolbar {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 1rem;
+	margin-bottom: 2rem;
+	border-radius: 12px;
+}
+
+.toolbar-right {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+}
+
+.icon-btn {
+	background: rgba(255, 255, 255, 0.1);
+	border: 1px solid var(--glass-border);
+	color: #fff;
+	padding: 0.5rem 1rem;
+	border-radius: 6px;
+	cursor: pointer;
+	text-decoration: none;
+	font-size: 0.9rem;
+	transition: all 0.2s;
+}
+
+.icon-btn:hover {
+	background: var(--accent-glow);
+	transform: translateY(-2px);
+}
+
+/* RTL Support */
+.rtl-content {
+	direction: rtl;
+	font-family: "Vazirmatn", sans-serif;
+}
+
+.rtl-content .q-header {
+	flex-direction: row;
+}
+
+.rtl-content .q-num {
+	margin-left: 1rem;
+	margin-right: 0;
+}
+
+.rtl-content .opt-letter {
+	margin-left: 1rem;
+	margin-right: 0;
+}
+
+.rtl-content .question-card {
+	text-align: right;
+}
+
+/* Print Styles for PDF Export */
+@media print {
+	body {
+		background: #fff;
+		color: #000;
+	}
+
+	.glass-panel,
+	.option-box {
+		background: none !important;
+		border: 1px solid #ccc !important;
+		box-shadow: none !important;
+		color: #000 !important;
+	}
+
+	.exam-toolbar,
+	.action-bar,
+	.share-section,
+	#result-modal {
+		display: none !important;
+	}
+
+	.question-card {
+		break-inside: avoid;
+		page-break-inside: avoid;
+		border-bottom: 1px solid #eee;
+		margin-bottom: 2rem;
+	}
+
+	.option-label input {
+		display: inline-block !important;
+		margin-left: 0.5rem;
+	}
+
+	.opt-letter {
+		color: #000;
+		font-weight: bold;
+	}
 }
 
 .modal-content::-webkit-scrollbar-track {
@@ -366,4 +622,115 @@ textarea {
 }
 .loading .loader {
 	display: block;
+}
+
+/* Form Controls */
+.controls {
+	display: flex;
+	gap: 2rem;
+	margin: 1.5rem 0;
+	align-items: center;
+}
+
+.control-group {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	text-align: left;
+}
+
+.select-input {
+	background: rgba(255, 255, 255, 0.05);
+	border: 1px solid var(--glass-border);
+	color: #fff;
+	padding: 0.8rem;
+	border-radius: 8px;
+	width: 100%;
+	font-family: inherit;
+	cursor: pointer;
+}
+
+.select-input:focus {
+	outline: none;
+	border-color: var(--accent-color);
+	background: rgba(255, 255, 255, 0.1);
+}
+
+.select-input option {
+	background: #000;
+	color: #fff;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+	width: 10px;
+	height: 10px;
+}
+
+::-webkit-scrollbar-track {
+	background: var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb {
+	background: #333;
+	border-radius: 5px;
+	border: 2px solid var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: var(--accent-color);
+}
+
+/* Firefox Scrollbar */
+* {
+	scrollbar-width: thin;
+	scrollbar-color: #333 var(--bg-color);
+}
+
+/* Table Responsive */
+.table-responsive {
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+	margin-bottom: 1rem;
+	border-radius: 8px;
+	border: 1px solid var(--glass-border);
+}
+
+.admin-table {
+	width: 100%;
+	border-collapse: collapse;
+	min-width: 800px;
+}
+
+.admin-table th,
+.admin-table td {
+	padding: 1rem;
+	text-align: left;
+	border-bottom: 1px solid var(--glass-border);
+	white-space: nowrap;
+}
+
+.admin-table th {
+	background: rgba(255, 255, 255, 0.05);
+	font-weight: 600;
+	color: var(--accent-color);
+}
+
+.admin-table tr:last-child td {
+	border-bottom: none;
+}
+
+.admin-table tr:hover td {
+	background: rgba(255, 255, 255, 0.02);
+}
+
+/* Admin Layout Fixes */
+.app-container.admin-layout {
+	max-width: 1400px;
+	width: 95%;
+}
+
+.admin-content {
+	min-width: 0;
 }

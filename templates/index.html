@@ -33,15 +33,40 @@
 			</div>
 
 			<div class="controls">
-				<label>Number of Questions: <span id="q-val">5</span></label>
-				<input
-					type="range"
-					name="num_questions"
-					min="1"
-					max="20"
-					value="5"
-					oninput="document.getElementById('q-val').innerText = this.value"
-				/>
+				<div class="control-group">
+					<label>Language</label>
+					<select name="language" class="select-input">
+						<option value="english">English</option>
+						<option value="persian">Persian (Farsi)</option>
+						<option value="spanish">Spanish</option>
+						<option value="french">French</option>
+						<option value="german">German</option>
+						<option value="chinese">Chinese</option>
+						<option value="japanese">Japanese</option>
+						<option value="arabic">Arabic</option>
+						<option value="russian">Russian</option>
+						<option value="portuguese">Portuguese</option>
+					</select>
+				</div>
+				<div class="control-group">
+					<label>Difficulty</label>
+					<select name="difficulty" class="select-input">
+						<option value="easy">Easy</option>
+						<option value="medium" selected>Medium</option>
+						<option value="hard">Hard</option>
+					</select>
+				</div>
+				<div class="control-group">
+					<label>Number of Questions: <span id="q-val">5</span></label>
+					<input
+						type="range"
+						name="num_questions"
+						min="1"
+						max="40"
+						value="5"
+						oninput="document.getElementById('q-val').innerText = this.value"
+					/>
+				</div>
 			</div>
 
 			<button type="submit" class="cta-btn">

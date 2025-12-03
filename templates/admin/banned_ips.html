@@ -1,0 +1,78 @@
+{% extends "layout.html" %} {% block container_class %}admin-layout{% endblock
+%} {% block content %}
+<div class="admin-container">
+	<div class="admin-sidebar glass-panel">
+		<h3>Admin Panel</h3>
+		<ul class="admin-menu">
+			<li><a href="{{ url_for('admin_exams') }}">Exams</a></li>
+			<li><a href="{{ url_for('admin_admins') }}">Admins</a></li>
+			<li>
+				<a href="{{ url_for('admin_banned_ips') }}" class="active"
+					>Banned IPs</a
+				>
+			</li>
+			<li><a href="{{ url_for('admin_online_users') }}">Online Users</a></li>
+			<li>
+				<a href="{{ url_for('admin_logout') }}" class="logout-btn">Logout</a>
+			</li>
+		</ul>
+	</div>
+
+	<div class="admin-content glass-panel">
+		<h2>Banned IPs</h2>
+
+		<div class="action-bar">
+			<form
+				action="{{ url_for('admin_banned_ips') }}"
+				method="POST"
+				class="inline-form"
+			>
+				<input
+					type="text"
+					name="ip"
+					placeholder="IP Address"
+					required
+					class="input-field"
+				/>
+				<input
+					type="text"
+					name="reason"
+					placeholder="Reason"
+					class="input-field"
+				/>
+				<button type="submit" class="btn primary">Ban IP 🚫</button>
+			</form>
+		</div>
+
+		<div class="table-responsive">
+			<table class="admin-table">
+				<thead>
+					<tr>
+						<th>IP Address</th>
+						<th>Reason</th>
+						<th>Banned At</th>
+						<th>Actions</th>
+					</tr>
+				</thead>
+				<tbody>
+					{% for banned in banned_ips %}
+					<tr>
+						<td>{{ banned.ip_address }}</td>
+						<td>{{ banned.reason }}</td>
+						<td>{{ banned.banned_at.strftime('%Y-%m-%d %H:%M') }}</td>
+						<td>
+							<a
+								href="{{ url_for('unban_ip', id=banned.id) }}"
+								class="icon-btn small success"
+								onclick="return confirm('Unban this IP?')"
+								>✅ Unban</a
+							>
+						</td>
+					</tr>
+					{% endfor %}
+				</tbody>
+			</table>
+		</div>
+	</div>
+</div>
+{% endblock %}

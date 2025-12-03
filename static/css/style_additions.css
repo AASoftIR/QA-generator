@@ -1,0 +1,56 @@
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+	width: 10px;
+	height: 10px;
+}
+
+::-webkit-scrollbar-track {
+	background: var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb {
+	background: #333;
+	border-radius: 5px;
+	border: 2px solid var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: var(--accent-color);
+}
+
+/* Table Responsive */
+.table-responsive {
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+	margin-bottom: 1rem;
+	border-radius: 8px;
+	border: 1px solid var(--glass-border);
+}
+
+.admin-table {
+	width: 100%;
+	border-collapse: collapse;
+	min-width: 800px; /* Ensure it scrolls if content is wide */
+}
+
+.admin-table th,
+.admin-table td {
+	padding: 1rem;
+	text-align: left;
+	border-bottom: 1px solid var(--glass-border);
+	white-space: nowrap; /* Prevent wrapping */
+}
+
+.admin-table th {
+	background: rgba(255, 255, 255, 0.05);
+	font-weight: 600;
+	color: var(--accent-color);
+}
+
+.admin-table tr:last-child td {
+	border-bottom: none;
+}
+
+.admin-table tr:hover td {
+	background: rgba(255, 255, 255, 0.02);
+}

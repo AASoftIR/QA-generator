@@ -1,29 +1,135 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Exam Generator</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-</head>
-<body>
-    <canvas id="matrix-bg"></canvas>
-    <div class="app-container">
-        <header>
-            <div class="logo">AI<span class="highlight">EXAM</span></div>
-        </header>
-        <main>
-            {% block content %}{% endblock %}
-        </main>
-        <footer>
-            <p>Powered by GitHub Models • Expires in 24h</p>
-        </footer>
-    </div>
-    
-    <script src="{{ url_for('static', filename='js/background.js') }}"></script>
-    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
-</body>
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>AI Exam Generator</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap"
+			rel="stylesheet"
+		/>
+		<link
+			href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;700&display=swap"
+			rel="stylesheet"
+		/>
+		<link
+			rel="stylesheet"
+			href="{{ url_for('static', filename='css/style.css') }}"
+		/>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+	</head>
+	<body>
+		<div id="three-bg"></div>
+		<canvas id="matrix-bg" style="opacity: 0.1"></canvas>
+		<div class="app-container {% block container_class %}{% endblock %}">
+			<header>
+				<div class="logo">AI<span class="highlight">EXAM</span></div>
+			</header>
+			<main>{% block content %}{% endblock %}</main>
+			<footer class="main-footer">
+				<p>
+					Powered by GitHub Models • Expires in 24h •
+					<a href="{{ url_for('admin_login') }}" class="admin-link"
+						>Admin Login</a
+					>
+				</p>
+			</footer>
+		</div>
+
+		<script src="{{ url_for('static', filename='js/background.js') }}"></script>
+		<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+		<script>
+			// Three.js Background Animation
+			const initThreeJS = () => {
+				const container = document.getElementById("three-bg");
+				if (!container) return;
+
+				const scene = new THREE.Scene();
+				const camera = new THREE.PerspectiveCamera(
+					75,
+					window.innerWidth / window.innerHeight,
+					0.1,
+					1000
+				);
+				const renderer = new THREE.WebGLRenderer({
+					alpha: true,
+					antialias: true,
+				});
+
+				renderer.setSize(window.innerWidth, window.innerHeight);
+				container.appendChild(renderer.domElement);
+
+				// Create particles
+				const geometry = new THREE.BufferGeometry();
+				const count = 2000;
+				const positions = new Float32Array(count * 3);
+				const colors = new Float32Array(count * 3);
+
+				for (let i = 0; i < count * 3; i++) {
+					positions[i] = (Math.random() - 0.5) * 15;
+					positions[i + 1] = (Math.random() - 0.5) * 15;
+					positions[i + 2] = (Math.random() - 0.5) * 15;
+
+					colors[i] = 0.0; // R
+					colors[i + 1] = 0.5 + Math.random() * 0.5; // G (Cyan/Blueish)
+					colors[i + 2] = 1.0; // B
+				}
+
+				geometry.setAttribute(
+					"position",
+					new THREE.BufferAttribute(positions, 3)
+				);
+				geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+
+				const material = new THREE.PointsMaterial({
+					size: 0.03,
+					vertexColors: true,
+					transparent: true,
+					opacity: 0.6,
+					blending: THREE.AdditiveBlending,
+				});
+
+				const particles = new THREE.Points(geometry, material);
+				scene.add(particles);
+
+				camera.position.z = 5;
+
+				// Animation
+				let mouseX = 0;
+				let mouseY = 0;
+
+				document.addEventListener("mousemove", (event) => {
+					mouseX = (event.clientX - window.innerWidth / 2) * 0.0001;
+					mouseY = (event.clientY - window.innerHeight / 2) * 0.0001;
+				});
+
+				const animate = () => {
+					requestAnimationFrame(animate);
+
+					particles.rotation.x += 0.0005;
+					particles.rotation.y += 0.0005;
+
+					// Interactive movement
+					particles.rotation.x += (mouseY - particles.rotation.x) * 0.05;
+					particles.rotation.y += (mouseX - particles.rotation.y) * 0.05;
+
+					renderer.render(scene, camera);
+				};
+
+				animate();
+
+				// Handle resize
+				window.addEventListener("resize", () => {
+					camera.aspect = window.innerWidth / window.innerHeight;
+					camera.updateProjectionMatrix();
+					renderer.setSize(window.innerWidth, window.innerHeight);
+				});
+			};
+
+			// Initialize after load
+			window.addEventListener("load", initThreeJS);
+		</script>
+	</body>
 </html>

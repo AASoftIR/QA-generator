@@ -33,6 +33,43 @@ function playSound(type) {
 		gain.gain.linearRampToValueAtTime(0.001, now + 0.5);
 		osc.start(now);
 		osc.stop(now + 0.5);
+	} else if (type === "win") {
+		// Victory Fanfare
+		const playNote = (freq, time, dur) => {
+			const o = audioCtx.createOscillator();
+			const g = audioCtx.createGain();
+			o.connect(g);
+			g.connect(audioCtx.destination);
+			o.type = "square";
+			o.frequency.value = freq;
+			g.gain.setValueAtTime(0.1, time);
+			g.gain.exponentialRampToValueAtTime(0.001, time + dur);
+			o.start(time);
+			o.stop(time + dur);
+		};
+		playNote(523.25, now, 0.2); // C5
+		playNote(659.25, now + 0.2, 0.2); // E5
+		playNote(783.99, now + 0.4, 0.2); // G5
+		playNote(1046.5, now + 0.6, 0.6); // C6
+	} else if (type === "lose") {
+		// Sad Trombone
+		const playNote = (freq, time, dur) => {
+			const o = audioCtx.createOscillator();
+			const g = audioCtx.createGain();
+			o.connect(g);
+			g.connect(audioCtx.destination);
+			o.type = "sawtooth";
+			o.frequency.setValueAtTime(freq, time);
+			o.frequency.linearRampToValueAtTime(freq - 10, time + dur); // Slide down
+			g.gain.setValueAtTime(0.1, time);
+			g.gain.linearRampToValueAtTime(0.001, time + dur);
+			o.start(time);
+			o.stop(time + dur);
+		};
+		playNote(466.16, now, 0.4); // Bb4
+		playNote(440.0, now + 0.4, 0.4); // A4
+		playNote(415.3, now + 0.8, 0.4); // Ab4
+		playNote(392.0, now + 1.2, 0.8); // G4
 	}
 }
 
@@ -154,7 +191,7 @@ document.addEventListener("DOMContentLoaded", () => {
 			const res = await fetch(`/submit/${examId}`, {
 				method: "POST",
 				headers: { "Content-Type": "application/json" },
-				body: JSON.stringify({ answers }),
+				body: JSON.stringify({ answers, time_taken: seconds }),
 			});
 
 			const data = await res.json();
@@ -164,12 +201,21 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 function showResults(data) {
-	playSound("success");
 	const modal = document.getElementById("result-modal");
 	const scoreDisplay = document.getElementById("score-display");
 	const details = document.getElementById("detailed-results");
 
 	scoreDisplay.innerText = `${data.score}/${data.total}`;
+
+	// Play Sound based on score
+	const percentage = (data.score / data.total) * 100;
+	if (percentage >= 70) {
+		playSound("win");
+		scoreDisplay.style.color = "var(--success)";
+	} else {
+		playSound("lose");
+		scoreDisplay.style.color = "var(--error)";
+	}
 
 	let html = "";
 	data.results.forEach((r, i) => {

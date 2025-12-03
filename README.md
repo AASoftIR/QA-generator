@@ -17,6 +17,16 @@ A powerful, modern Flask application that uses AI to generate multiple-choice ex
 - **Auto-Grading**: Instant results with detailed feedback.
 - **Temporary Exams**: Exams automatically expire and are deleted after 24 hours.
 
+## New Features (v2.0)
+
+- **Admin Panel**: Manage exams and admins.
+  - URL: `/admin/login`
+  - Default Credentials: `admin` / `admin123`
+- **Multi-language Support**: Generate exams in English or Persian (Farsi).
+  - Persian support includes RTL layout and Vazirmatn font.
+- **Export Options**: Export exams to PDF (via Print) or Markdown.
+- **Enhanced UI**: Improved toolbar and share functionality.
+
 ## Setup
 
 1.  **Clone the repository**
